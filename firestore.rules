@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global validator helper
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Helper to verify shared store workspace synchronization partition
+    match /stores/{storeId} {
+      allow get: if isValidId(storeId);
+      allow create: if isValidId(storeId);
+      
+      // Matches products under the store
+      match /products/{productId} {
+        allow read: if isValidId(storeId) && isValidId(productId);
+        allow write: if isValidId(storeId) && isValidId(productId) 
+          && request.resource.data.id == productId
+          && request.resource.data.nameAr is string
+          && request.resource.data.price is number
+          && request.resource.data.cost is number;
+      }
+
+      // Matches sales under the store
+      match /sales/{saleId} {
+        allow read: if isValidId(storeId) && isValidId(saleId);
+        allow write: if isValidId(storeId) && isValidId(saleId)
+          && request.resource.data.id == saleId
+          && request.resource.data.total is number;
+      }
+
+      // Matches expenses under the store
+      match /expenses/{expenseId} {
+        allow read: if isValidId(storeId) && isValidId(expenseId);
+        allow write: if isValidId(storeId) && isValidId(expenseId)
+          && request.resource.data.id == expenseId
+          && request.resource.data.amount is number;
+      }
+
+      // Matches customers under the store
+      match /customers/{customerId} {
+        allow read: if isValidId(storeId) && isValidId(customerId);
+        allow write: if isValidId(storeId) && isValidId(customerId)
+          && request.resource.data.id == customerId
+          && request.resource.data.name is string;
+      }
+
+      // Matches suppliers under the store
+      match /suppliers/{supplierId} {
+        allow read: if isValidId(storeId) && isValidId(supplierId);
+        allow write: if isValidId(storeId) && isValidId(supplierId)
+          && request.resource.data.id == supplierId
+          && request.resource.data.name is string;
+      }
+    }
+  }
+}

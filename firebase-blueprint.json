@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A merchandise item or service in the inventory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "barcode": { "type": "string" },
+        "externalBarcode": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "cost": { "type": "number" },
+        "stock": { "type": "number" },
+        "minStockAlert": { "type": "number" },
+        "image": { "type": "string" },
+        "isBundle": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "barcode", "nameAr", "price", "cost", "stock"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "A customer invoice / checkout transaction record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "date": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "total": { "type": "number" },
+        "customerId": { "type": "string" },
+        "notes": { "type": "string" },
+        "pointEarned": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "invoiceNumber", "date", "paymentMethod", "total"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "An expense transaction entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "date", "category", "title", "amount"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer contact information and loyalty record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "points": { "type": "number" },
+        "balance": { "type": "number" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier contact information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "balance": { "type": "number" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name"]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}/products/{productId}": {
+      "schema": "Product",
+      "description": "Real-time sync partition for shop products"
+    },
+    "/stores/{storeId}/sales/{saleId}": {
+      "schema": "Sale",
+      "description": "Real-time sync partition for shop sales invoices"
+    },
+    "/stores/{storeId}/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Real-time sync partition for shop business expenses"
+    },
+    "/stores/{storeId}/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Real-time sync partition for shop customers"
+    },
+    "/stores/{storeId}/suppliers/{supplierId}": {
+      "schema": "Supplier",
+      "description": "Real-time sync partition for shop suppliers"
+    }
+  }
+}

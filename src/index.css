@@ -1,0 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@305;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Modern Forest Green (overriding primary blue) */
+  --color-blue-50: #f4f8f5;
+  --color-blue-100: #e4efe6;
+  --color-blue-200: #c6dfcb;
+  --color-blue-300: #98c6a3;
+  --color-blue-400: #6ca779;
+  --color-blue-500: #2d6a4f; /* Gorgeous Main Forest Green */
+  --color-blue-600: #1b4332; /* Deeper Forest Green */
+  --color-blue-700: #081c15; /* Charcoal Forest / Deepest green */
+  --color-blue-800: #040e0b;
+  --color-blue-900: #020705;
+
+  /* Modern Sage Slate (overriding slate and neutral colors) */
+  --color-slate-50: #fafaf7;  /* Soft Warm Linen Background */
+  --color-slate-100: #f4f5ef; /* Soft Sage Tint */
+  --color-slate-200: #e4e7dc; /* Pale Olive/Sage Borders */
+  --color-slate-300: #cbd2be; /* Medium Sage Grey */
+  --color-slate-400: #8c987c; /* Dusty Olive Tint */
+  --color-slate-500: #6b775a; /* Deep Herbal/Sage Accent */
+  --color-slate-600: #4f5842;
+  --color-slate-700: #3c4232;
+  --color-slate-800: #2c3125; /* Herbal Charcoal Text */
+  --color-slate-850: #1f2219;
+  --color-slate-900: #141710;
+
+  /* Botanical Emerald Palette */
+  --color-emerald-50: #f5f8f3;
+  --color-emerald-100: #e4ede1;
+  --color-emerald-200: #c5dac0;
+  --color-emerald-300: #a2c199;
+  --color-emerald-400: #7c9c72;
+  --color-emerald-500: #4f772d; /* Herbal Olive Garden */
+  --color-emerald-600: #31572c; /* Forest Moss Accent */
+  --color-emerald-700: #132a13;
+
+  /* Soft Olive & Gold Ochre Palette */
+  --color-indigo-50: #fbfbfa;
+  --color-indigo-100: #f6f6eb;
+  --color-indigo-200: #ebeedd;
+  --color-indigo-300: #dadfb9;
+  --color-indigo-400: #b5bd80;
+  --color-indigo-505: #90a955; /* Sage Olive Gold */
+  --color-indigo-500: #495e57; /* Eucalyptus Leaf Green */
+  --color-indigo-600: #31572c;
+  --color-indigo-700: #1f2f1e;
+
+  /* Neutral Linen / Sand tones (overriding stone) */
+  --color-stone-50: #faf9f4; /* Sand Beach / Cream Soft */
+  --color-stone-100: #f3f1e5;
+  --color-stone-200: #e8e3cf;
+}
+
+/* Custom RTL-font helper sets to optimize page spacing */
+.rtl-font {
+  font-family: "Tajawal", "Inter", sans-serif;
+}
+
+.ltr-font {
+  font-family: "Inter", sans-serif;
+}
+
+/* Custom premium leaf motif backgrounds & custom style layers */
+.botanical-pattern {
+  background-color: #faf9f4;
+  background-image: radial-gradient(#2d6a4f 0.4px, transparent 0.4px), radial-gradient(#2d6a4f 0.4px, #faf9f4 0.4px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  opacity: 0.02;
+}
+
+/* Soft botanical animations */
+@keyframes leaf-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+.animate-leaf-float {
+  animation: leaf-float 6s ease-in-out infinite;
+}
+
+/* Glass panel scrollbars and printing custom utilities */
+@media print {
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background-color: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Completely hide unnecessary screen layouts */
+  #app-navigation-sidebar,
+  header,
+  aside,
+  button,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Make sure background effects and shadows are stripped during printing */
+  #root, main {
+    display: block !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Make sure the printable overlays occupy the full physical page nicely on print */
+  #printable-invoice-overlay, 
+  #report-invoice-inspector-overlay,
+  #supplier-purchase-receipt-print-overlay,
+  #mini-summary-report-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #printable-invoice-overlay > div,
+  #report-invoice-inspector-overlay > div,
+  #supplier-purchase-receipt-print-overlay > div,
+  #mini-summary-report-overlay > div {
+    background: white !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  /* Force our printable cards to be visible */
+  #invoice-print-layout-surface {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    visibility: visible !important;
+  }
+
+  /* Make sure printing overlays are visible when active */
+  #printable-invoice-overlay, 
+  #report-invoice-inspector-overlay, 
+  #supplier-purchase-receipt-print-overlay, 
+  #mini-summary-report-overlay {
+    display: block !important;
+    visibility: visible !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(244, 245, 239, 0.5);
+  border-radius: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(45, 106, 79, 0.2);
+  border-radius: 9px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 106, 79, 0.45);
+}
+
+/* Premium Dark Mode Overrides */
+.dark {
+  color-scheme: dark;
+}
+
+/* Background overrides */
+.dark,
+.dark .botanical-pattern {
+  background-color: #0c0e0a !important;
+}
+
+/* Dot pattern for botanical background in dark mode */
+.dark .botanical-pattern {
+  background-image: radial-gradient(#6ca779 0.4px, transparent 0.4px), radial-gradient(#6ca779 0.4px, #0c0e0a 0.4px) !important;
+  opacity: 0.04 !important;
+}
+
+/* Sidebar and Header overrides */
+.dark aside {
+  background-color: rgba(20, 23, 16, 0.95) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark aside * {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark header {
+  background-color: rgba(15, 18, 12, 0.70) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Card and container overrides */
+.dark .bg-white,
+.dark .bg-white\/70,
+.dark .bg-white\/95,
+.dark .bg-white\/35,
+.dark .bg-white\/40,
+.dark .bg-slate-100\/30,
+.dark .bg-slate-50\/75,
+.dark .bg-indigo-50,
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-indigo-100 {
+  background-color: rgba(22, 26, 18, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Hover effects for dark mode cards */
+.dark .hover\:bg-white\/80:hover {
+  background-color: rgba(32, 38, 28, 0.9) !important;
+}
+
+.dark .bg-slate-50:hover,
+.dark .bg-slate-100:hover {
+  background-color: rgba(36, 42, 31, 0.9) !important;
+}
+
+/* Primary/secondary text color overrides */
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-950,
+.dark .text-stone-900,
+.dark .text-slate-850 {
+  color: #f4f5ef !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400,
+.dark .text-stone-500 {
+  color: #cbd2be !important;
+}
+
+.dark .text-slate-300 {
+  color: #8c987c !important;
+}
+
+/* Border color overrides */
+.dark .border,
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/30,
+.dark .border-slate-200\/50,
+.dark .border-slate-300,
+.dark .border-emerald-500\/10 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Input and form control overrides */
+.dark input[type="text"],
+.dark input[type="number"],
+.dark input[type="password"],
+.dark select,
+.dark textarea,
+.dark .bg-slate-150\/20,
+.dark .bg-stone-50 {
+  background-color: rgba(32, 37, 27, 0.9) !important;
+  color: #fafaf7 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b775a !important;
+}
+
+.dark select option {
+  background-color: #141710 !important;
+  color: #f4f5ef !important;
+}
+
+/* Custom scrollbars in dark mode */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(32, 37, 27, 0.5) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(108, 167, 121, 0.3) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 167, 121, 0.5) !important;
+}
+
+/* Badges & category tags overrides for legibility in dark mode */
+.dark .bg-blue-500\/10 {
+  background-color: rgba(108, 167, 121, 0.15) !important;
+  color: #98c6a3 !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(45, 106, 79, 0.12) !important;
+  color: #98c6a3 !important;
+}
+
+.dark .bg-emerald-500\/5 {
+  background-color: rgba(79, 119, 45, 0.15) !important;
+}
+
+.dark .border-emerald-600 {
+  border-color: #6ca779 !important;
+}
+
+.dark .text-emerald-800,
+.dark .text-emerald-600 {
+  color: #b5bd80 !important;
+}
+
+.dark .bg-rose-500\/10,
+.dark .bg-rose-505\/10,
+.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+  color: #fda4af !important;
+}
+
+.dark .text-rose-800,
+.dark .text-rose-600 {
+  color: #fda4af !important;
+}
+
+.dark .bg-emerald-500\/10,
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  color: #34d399 !important;
+}
+
+.dark .bg-amber-500\/10,
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  color: #fbbf24 !important;
+}
+
+.dark .text-amber-850,
+.dark .text-amber-800 {
+  color: #fbbf24 !important;
+}
+
+.dark .bg-blue-500\/5 {
+  background-color: rgba(59, 130, 246, 0.12) !important;
+}
+
+.dark .text-blue-800 {
+  color: #93c5fd !important;
+}
+
+.dark .bg-slate-200 {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .border-indigo-500 {
+  border-color: #6ca779 !important;
+}
+
+.dark .bg-indigo-50 {
+  background-color: rgba(45, 106, 79, 0.15) !important;
+}
+
+/* POS specific overrides for products details and inputs */
+.dark .pos-customer-select-trigger {
+  background-color: rgba(32, 37, 27, 0.9) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark table thead th {
+  background-color: rgba(32, 37, 27, 0.7) !important;
+  color: #cbd2be !important;
+}
+
+.dark table tbody tr {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}

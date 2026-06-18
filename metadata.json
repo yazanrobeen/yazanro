@@ -1,0 +1,8 @@
+{
+  "name": "Alhakora System 1.3",
+  "description": "نظام نقطة بيع احترافي بتصميم نيومورفي زجاجي ناعم يدعم اللغتين العربية والإنجليزية، وإدارة المنتجات والمبيعات والمصروفات والتقارير.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
